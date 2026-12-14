@@ -17,10 +17,6 @@
     <img src="https://img.shields.io/badge/X-@mstlvc-000000?style=for-the-badge&logo=x&logoColor=ffffff" alt="Twitter / X" />
   </a>
   &nbsp;
-  <a href="mailto:contact@mstlvc.xyz">
-    <img src="https://img.shields.io/badge/Email-contact@mstlvc.xyz-ea4335?style=for-the-badge&logo=gmail&logoColor=ffffff" alt="Email" />
-  </a>
-  &nbsp;
   <img src="https://komarev.com/ghpvc/?username=mstlvc&label=Views&color=38bdf8&style=for-the-badge" alt="Profile Views" />
 
 </div>
@@ -32,10 +28,10 @@
 Hey! I'm **mstlvc**, a full-stack developer and Computer Science student. I craft modern web applications, interactive frontend experiences, intelligent scrapers, and low-level desktop utilities.
 
 - **Currently Building**: Expanding **[Radiance](https://github.com/mstlvc/Radiance)** – a high-performance Windows digital vibrance and display control suite.
-- **Featured Projects**: Built **[Radiance](https://github.com/mstlvc/Radiance)** (Windows display & vibrance suite), **[Personal Portfolio](https://github.com/mstlvc/Personal-Portfolio)** (fluid Nuxt 4 showcase at [mstlvc.us.ci](https://mstlvc.us.ci/)), **[Cashboard](https://github.com/mstlvc/Cashboard)** (microtask rewards aggregator at [mycashboard.app](https://mycashboard.app)), and **[3DtoASCII](https://github.com/mstlvc/3DtoASCII)** (3D mesh to terminal ASCII rasterizer).
+- **Featured Projects**: Built **[Radiance](https://github.com/mstlvc/Radiance)** (Windows display & vibrance suite), **[Personal Portfolio](https://github.com/mstlvc/Personal-Portfolio)** (voxel WebGL portfolio at [mstlvc.us.ci](https://mstlvc.us.ci/)), **[Cashboard](https://github.com/mstlvc/Cashboard)** (microtask rewards aggregator at [mycashboard.app](https://mycashboard.app)), and **[3DtoASCII](https://github.com/mstlvc/3DtoASCII)** (3D mesh to terminal ASCII rasterizer).
 - **Core Specialties**: Frontend Architecture, Full-Stack Web Apps, API Integrations, Web Scraping, Desktop Tooling, and Server Automations.
 - **Philosophy**: Clean code, zero bloat, intuitive micro-interactions, and software that feels instant.
-- **Get in Touch**: Open for collaboration, contracting, or technical discussions at **[contact@mstlvc.xyz](mailto:contact@mstlvc.xyz)**.
+- **Get in Touch**: Open for collaboration, contracting, or technical discussions: message me on **[X](https://x.com/mstlvc)**.
 
 ---
 
@@ -81,12 +77,12 @@ Hey! I'm **mstlvc**, a full-stack developer and Computer Science student. I craf
     <td width="50%" valign="top">
       <h3 align="center"><a href="https://github.com/mstlvc/Personal-Portfolio">Developer Portfolio</a></h3>
       <p align="center"><b>Interactive personal portfolio & case studies</b></p>
-      <p>Fluid developer showcase featuring custom GSAP scroll-driven interactions, WebGL fluid shaders, dynamic case study transitions, and responsive editorial typography.</p>
+      <p>One static page built on Three.js: a voxel portrait of my face, a scroll-driven wheel of project portals, and fisheye, VHS and CRT post-processing in GLSL. No framework, no build step.</p>
       <p align="center">
         <a href="https://mstlvc.us.ci/"><img src="https://img.shields.io/badge/Live_Site-mstlvc.us.ci-0f172a?style=flat-square&logo=googlechrome&logoColor=38bdf8" /></a>
-        <img src="https://img.shields.io/badge/Nuxt_4-00DC82?style=flat-square&logo=nuxtdotjs&logoColor=white" />
-        <img src="https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" />
-        <img src="https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=white" />
+        <img src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white" />
+        <img src="https://img.shields.io/badge/WebGL-990000?style=flat-square&logo=webgl&logoColor=white" />
+        <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" />
       </p>
     </td>
   </tr>
