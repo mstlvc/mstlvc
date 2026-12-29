@@ -967,24 +967,25 @@ def main() -> None:
         print(f"{name}: {len(content.encode()) // 1024} KB")
 
     hashes = {name: hashlib.sha256(content.encode()).hexdigest()[:12] for name, content in outputs.items()}
+    base = "https://raw.githubusercontent.com/mstlvc/mstlvc/main/assets"
     readme = (
         '<p align="center">'
-        f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-dark.svg?v={hashes["intro-dark.svg"]}">'
-        f'<img align="top" src="./assets/intro-light.svg?v={hashes["intro-light.svg"]}" width="100%" '
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}/intro-dark.svg?v={hashes["intro-dark.svg"]}">'
+        f'<img align="top" src="{base}/intro-light.svg?v={hashes["intro-light.svg"]}" width="100%" '
         'alt="mstlvc: full-stack &amp; AI developer from Belgrade building protosmasher, Radiance and skool-vault."></picture>'
-        f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/portrait-foot-dark.svg?v={hashes["portrait-foot-dark.svg"]}">'
-        f'<img align="top" src="./assets/portrait-foot-light.svg?v={hashes["portrait-foot-light.svg"]}" width="37.5%" alt=""></picture>'
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}/portrait-foot-dark.svg?v={hashes["portrait-foot-dark.svg"]}">'
+        f'<img align="top" src="{base}/portrait-foot-light.svg?v={hashes["portrait-foot-light.svg"]}" width="37.5%" alt=""></picture>'
         '<a href="https://mstlvc.us.ci">'
-        f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-site-dark.svg?v={hashes["link-site-dark.svg"]}">'
-        f'<img align="top" src="./assets/link-site-light.svg?v={hashes["link-site-light.svg"]}" width="20.83%" alt="mstlvc.us.ci"></picture></a>'
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}/link-site-dark.svg?v={hashes["link-site-dark.svg"]}">'
+        f'<img align="top" src="{base}/link-site-light.svg?v={hashes["link-site-light.svg"]}" width="20.83%" alt="mstlvc.us.ci"></picture></a>'
         '<a href="https://protosmasher.xyz">'
-        f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-proto-dark.svg?v={hashes["link-proto-dark.svg"]}">'
-        f'<img align="top" src="./assets/link-proto-light.svg?v={hashes["link-proto-light.svg"]}" width="20.83%" alt="protosmasher"></picture></a>'
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}/link-proto-dark.svg?v={hashes["link-proto-dark.svg"]}">'
+        f'<img align="top" src="{base}/link-proto-light.svg?v={hashes["link-proto-light.svg"]}" width="20.83%" alt="protosmasher"></picture></a>'
         '<a href="https://x.com/mstlvc">'
-        f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-x-dark.svg?v={hashes["link-x-dark.svg"]}">'
-        f'<img align="top" src="./assets/link-x-light.svg?v={hashes["link-x-light.svg"]}" width="20.83%" alt="@mstlvc on X"></picture></a>'
-        f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/belgrade-dark.svg?v={hashes["belgrade-dark.svg"]}">'
-        f'<img align="top" src="./assets/belgrade-light.svg?v={hashes["belgrade-light.svg"]}" width="100%" '
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}/link-x-dark.svg?v={hashes["link-x-dark.svg"]}">'
+        f'<img align="top" src="{base}/link-x-light.svg?v={hashes["link-x-light.svg"]}" width="20.83%" alt="@mstlvc on X"></picture></a>'
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}/belgrade-dark.svg?v={hashes["belgrade-dark.svg"]}">'
+        f'<img align="top" src="{base}/belgrade-light.svg?v={hashes["belgrade-light.svg"]}" width="100%" '
         'alt="Animated pixel Belgrade skyline with Ada Bridge, Avala Tower, Genex Tower, Kula Belgrade, Temple of Saint Sava and a passing tram"></picture>'
         "</p>\n"
     )
