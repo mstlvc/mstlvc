@@ -1,11 +1,6 @@
-"""Bake a square avatar or illustration into assets/portrait.png using 8x8 Bayer ordered dithering.
+"""Bake assets/avatar.png into assets/portrait.png with crisp 8x8 Bayer ordered dithering.
 
-Pure Python (Pillow + NumPy): clips near-white highlights cleanly so the backdrop
-stays pure white with zero stray dots, applies a subtle contrast curve, quantizes
-to a crisp palette with 2x2 pixel cells (144x144 grid at 288x288), and saves an
-optimized PNG.
-
-Usage: python -X utf8 scripts/bake_portrait.py <input-image-path>
+Usage: python -X utf8 scripts/bake_portrait.py [input-image] [output-path]
 """
 
 import io
@@ -13,14 +8,15 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZE = 288
 CELL = 2
 GRID = SIZE // CELL
-WHITE_POINT = 236
 STEPS = 5
+SHARPNESS = 2.0
+SPREAD = 0.72
 
 BAYER8 = (
     np.array([
@@ -37,37 +33,28 @@ BAYER8 = (
 )
 
 
-def bake(src: Path, dest: Path, white_point: int = WHITE_POINT, steps: int = STEPS) -> None:
+def bake(src: Path, dest: Path) -> None:
     with Image.open(src) as im:
         im = ImageOps.exif_transpose(im).convert("RGBA")
-        # Composite onto solid white in case source has transparency
-        bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+        bg = Image.new("RGBA", im.size, (0, 0, 0, 255))
         im = Image.alpha_composite(bg, im).convert("RGB")
-        # Tight bust crop so the portrait fills the 288x288 tile with editorial weight
         w, h = im.size
-        side = int(min(w, h) * 0.78)
-        left = (w - side) // 2
-        top = int((h - side) * 0.22)
-        im = im.crop((left, top, left + side, top + side))
+        im = im.crop((int(w * 0.02), int(h * 0.02), int(w * 0.94), int(h * 0.98)))
+        side = min(im.size)
+        im = im.crop((0, 0, side, side))
         im = im.resize((GRID, GRID), Image.Resampling.LANCZOS)
+        im = ImageEnhance.Sharpness(im).enhance(SHARPNESS)
 
-    arr = np.asarray(im, dtype=np.float32)
-    # Clip highlights to pure white so backdrops stay spotless
-    arr = np.clip(arr * (255.0 / white_point), 0.0, 255.0)
-    # Subtle dark-point lift? Keep deep blacks crisp while preserving midtones
-    norm = arr / 255.0
-
+    arr = np.asarray(im, dtype=np.float32) / 255.0
+    # Slight deep-shadow anchor keeps the dark eyes & mouth clean without speckle noise
+    dark = arr.max(axis=2, keepdims=True) < 0.14
     thr = np.tile(BAYER8, (GRID // 8 + 1, GRID // 8 + 1))[:GRID, :GRID, None]
-    spread = 0.85 / steps
-    quant = np.clip(np.round((norm + thr * spread) * (steps - 1)), 0, steps - 1) / (steps - 1)
-    # Force originally near-white pixels pure white
-    near_white = (norm.min(axis=2) > 0.96)
-    quant[near_white] = 1.0
+    quant = np.clip(np.round((arr + thr * (SPREAD / STEPS)) * (STEPS - 1)), 0, STEPS - 1) / (STEPS - 1)
+    quant = np.where(dark, np.round(arr * (STEPS - 1)) / (STEPS - 1), quant)
 
     out = Image.fromarray((quant * 255.0).round().astype(np.uint8), "RGB")
     out = out.resize((SIZE, SIZE), Image.Resampling.NEAREST)
 
-    # Save smallest lossless PNG (RGB vs adaptive palette)
     candidates = []
     for candidate in (out, out.convert("P", palette=Image.Palette.ADAPTIVE, colors=128)):
         buf = io.BytesIO()
@@ -79,9 +66,7 @@ def bake(src: Path, dest: Path, white_point: int = WHITE_POINT, steps: int = STE
 
 
 def main() -> None:
-    if len(sys.argv) < 2:
-        raise SystemExit("Usage: python -X utf8 scripts/bake_portrait.py <input-image> [output-path]")
-    src = Path(sys.argv[1])
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "assets" / "avatar.png"
     dest = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "assets" / "portrait.png"
     bake(src, dest)
 
