@@ -953,13 +953,12 @@ def build(theme: str, portrait: str) -> dict[str, str]:
 
 
 def main() -> None:
-    portrait_path = ASSETS / "portrait.png"
-    if not portrait_path.exists():
-        raise SystemExit(f"Missing {portrait_path} — run scripts/bake_portrait.py first.")
-    portrait = base64.b64encode(portrait_path.read_bytes()).decode()
-
     outputs: dict[str, str] = {}
     for theme in THEMES:
+        portrait_path = ASSETS / f"portrait-{theme}.png"
+        if not portrait_path.exists():
+            raise SystemExit(f"Missing {portrait_path} — run scripts/bake_portrait.py first.")
+        portrait = base64.b64encode(portrait_path.read_bytes()).decode()
         for name, content in build(theme, portrait).items():
             outputs[f"{name}-{theme}.svg"] = content
 
